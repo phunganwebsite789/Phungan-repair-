@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phungan Repair</title>
+<meta name="claude:search" content="A one-page website for a repair shop called Phungan Repair. Visitors can see repair services, how a repair works, and write a repair request to copy. Bright, simple workshop look.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f7;--ink:#122b40;--card:#fff;--hi:#ffc52e;--line:#d3dee6;--deep:#10344f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1824;--ink:#e8eef3;--card:#152737;--line:#294258;--deep:#163a58}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1824;--ink:#e8eef3;--card:#152737;--line:#294258;--deep:#163a58}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
+header,main,footer{max-width:780px;margin:auto;padding:16px}
+header{font-size:1.35rem;font-weight:800}
+.hero{background:var(--deep) repeating-linear-gradient(135deg,transparent 0 22px,#ffffff0a 22px 44px);color:#fff;border-radius:24px;padding:40px 24px;border-bottom:10px solid var(--hi)}
+h1{font-size:clamp(2.8rem,13vw,5rem);line-height:.98;margin:0 0 16px;font-weight:800}
+h2{margin:44px 0 14px;font-size:1.7rem;line-height:1.2}
+.btn{display:inline-block;background:var(--hi);color:#122b40;border:0;border-radius:40px;padding:13px 26px;font:600 1.05rem Barlow,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+ul{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+ul li,.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+ul li{border-top:6px solid var(--hi)}
+li b{display:block;font-size:1.2rem}
+ol{padding-left:22px}ol li{padding:6px 0}ol li::marker{font-weight:800}
+input,textarea{display:block;width:100%;margin:4px 0 14px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.contact{overflow-wrap:anywhere;line-height:2.1}
+footer{text-align:center;opacity:.7}
+</style>
+</head>
+<body>
+<header><strong>Phungan Repair</strong></header>
+<main>
+<div class="hero"><h1>Broken?<br>Let’s fix it.</h1>
+<p>Honest repairs for phones, electronics and home appliances. You hear the price before we start.</p>
+<a class="btn" href="#request">Request a repair</a></div>
+
+<h2>What we repair</h2>
+<ul>
+<li><b>Phones and tablets</b>Screens, batteries and charging ports.</li>
+<li><b>Computers</b>Slow or dead laptops, upgrades and cleanup.</li>
+<li><b>Home appliances</b>Fans, rice cookers, washing machines and more.</li>
+</ul>
+
+<h2>How it works</h2>
+<ol>
+<li>Tell us what’s wrong.</li>
+<li>We check it and give you a price.</li>
+<li>You approve, we repair, you collect.</li>
+</ol>
+
+<h2 id="request">Request a repair</h2><div class="box">
+<label>Your name<input id="n"></label>
+<label>What needs fixing?<textarea id="p" rows="4"></textarea></label>
+<button class="btn" id="c">Copy request</button>
+<p id="o" role="status" style="white-space:pre-wrap"></p></div>
+
+<h2>Visit or call</h2>
+<div class="box contact">Phone: <a style="color:inherit" href="tel:9862288821">9862288821</a><br>Email: <a style="color:inherit" href="mailto:Phunganbariam1@gmail.com">Phunganbariam1@gmail.com</a><br>Address: Longmai 3 Bazar, near Saron English School, Manipur<br>Hours: Monday to Saturday, 10 am to 6 pm. Closed Sunday.</div>
+</main>
+<footer>© 2026 Phungan Repair</footer>
+<script>
+document.getElementById('c').onclick=async()=>{
+const n=document.getElementById('n').value.trim(),p=document.getElementById('p').value.trim(),o=document.getElementById('o');
+if(!n||!p){o.textContent='Add your name and the problem first.';return}
+const t='Repair request from '+n+': '+p;
+try{await navigator.clipboard.writeText(t);o.textContent='Copied. Send it to us by text or chat.'}
+catch(e){o.textContent='Select and copy this message:\n'+t}
+};
+</script>
+</body>
+</html>
